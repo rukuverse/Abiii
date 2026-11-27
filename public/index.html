@@ -878,6 +878,35 @@ nav button.on .nn{color:var(--b,#2f5bff)}
 .xm .num{font-variant-numeric:tabular-nums}.xm .gr h3{text-wrap:balance}.row.xm.xp{opacity:.5}
 @media(prefers-reduced-motion:reduce){.bill span:first-child:before{animation:none}}
 .ph+.sw{margin-top:22px}
+
+/* ===== Final Abiii stability + layer correction ===== */
+/* Blue backing stays behind the orbiting heart; Abiii herself stays foremost. */
+.cvw{position:relative!important;isolation:isolate!important}
+.hb{z-index:1!important}
+.home-ab.av{z-index:auto!important}
+.home-ab.av:before{z-index:0!important}
+.home-ab.av svg{position:relative!important;z-index:2!important}
+
+/* Eye tracking is confined to the eye/eyelash group. Keep brows anchored. */
+.home-ab .ab-eyes-open,#ab .ab-eyes-open{
+  transform:translate(var(--ex,0px),var(--ey,0px));
+  transition:transform .22s ease-out;
+}
+.ab-br{
+  animation:none!important;
+  transform:none!important;
+  translate:0 0!important;
+}
+
+/* Avoid the extra peek and SVG starting-style fade that caused startup flicker. */
+.home-ab.peek-in{animation:none!important}
+#app.in{animation:none!important}
+svg[viewBox="0 0 120 190"]{
+  opacity:1!important;
+  translate:0 0!important;
+  transition:none!important;
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 </head>
@@ -1386,7 +1415,7 @@ function abWake(){ACTT=Date.now();const b=$('.home-ab.dozing');if(!b)return;b.cl
 ['pointerdown','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,abWake,{passive:true,capture:true}));
 setInterval(()=>{if(S.tab!=='home'||SB.on||document.hidden||$('.mo')||S.set.mascot===false)return;const b=$('.home-ab');if(!b||b.classList.contains('dozing')||Date.now()-ACTT<9e4)return;b.classList.add('dozing');b.innerHTML=AB('sleepy',0,92)},5000);
 let splashTimer,spDone=0,spAfter=0;
-function spAfterFx(){if(spAfter)return;spAfter=1;const b=$('.home-ab');if(b){b.classList.add('peek-in');setTimeout(()=>b.classList.remove('peek-in'),900)}setTimeout(()=>{if(!S.set.intro){S.set.intro=true;save();introForm()}else greet()},350)}
+function spAfterFx(){if(spAfter)return;spAfter=1;const b=$('.home-ab');if(b)b.classList.remove('peek-in');setTimeout(()=>{if(!S.set.intro){S.set.intro=true;save();introForm()}else greet()},350)}
 function dismissSplash(){if(spDone)return;spDone=1;clearTimeout(splashTimer);const x=$('#sp');if(x)x.remove();spAfterFx()}
 (function(){
  const sp=$('#sp');if(gRet){if(sp)sp.remove();spDone=1;spAfter=1;return}if(!sp){spDone=1;spAfterFx();return}
@@ -1539,7 +1568,7 @@ function dismissSplash(){if(spDone)return;spDone=1;clearTimeout(splashTimer);con
  function reveal(delay,dur,k,fadeOnly){
   const ez='cubic-bezier(.16,1,.3,1)',mob=!matchMedia('(min-width:820px)').matches,
    mk=(el,y,sc,d)=>{if(el&&el.animate)el.animate([{opacity:0,transform:fadeOnly?'none':'translate3d(0,'+y+',0) scale('+sc+')'},{opacity:1,transform:'none'}],{duration:dur,delay:d,easing:ez,fill:'backwards'})};
-  mk($('#app'),'14px',k,delay);mk(document.querySelector('.top'),'14px',k,delay);mk($('#nav'),mob?'100%':'-14px',1,delay+80)}
+  mk(document.querySelector('.top'),'14px',k,delay);mk($('#nav'),mob?'100%':'-14px',1,delay+80)}
  function showApp(delay,dur,k,fo){if(revealed)return;revealed=1;try{render();cu()}catch(e){}reveal(delay,dur,k,fo)}
  function after(){if(afterDone)return;afterDone=1;spAfterFx()}
  function quick(){ /* tap to skip, or reduced motion */
