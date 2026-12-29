@@ -2763,5 +2763,8 @@ document.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTo
 render();
 })();
 </script>
+ <script id="goal-row">
+(()=>{const m=PG.more;PG.more=()=>m().replace('<button class="go"',`<button class="go" data-act="goal"><b>Daily goal</b><span>${+S.set.goal||120} min</span></button><button class="go"`);render()})();
+ </script>
 </body>
 </html>
